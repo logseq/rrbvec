@@ -6,6 +6,9 @@ val empty : 'a t
 (** Return a vector containing only [value]. *)
 val singleton : 'a -> 'a t
 
+(** Return a fresh vector wrapper sharing the immutable trie storage. *)
+val copy : 'a t -> 'a t
+
 (** Return the number of values in the vector. *)
 val length : 'a t -> int
 
