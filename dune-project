@@ -22,9 +22,7 @@
  (description "Persistent RRB vector implementation for native, js_of_ocaml, and Melange.")
  (depends
   (ocaml (= 5.5.2))
-  (dune (= 3.24.2))
   (js_of_ocaml (= 6.5.0))
-  (js_of_ocaml-compiler (= 6.5.0))
   (melange (= 7.0.1-55))
   (alcotest :with-test)
   (batteries :with-test)

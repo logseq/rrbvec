@@ -37,7 +37,7 @@ have a very shallow `log32` path.
 
 ## Development
 
-Build with opam 2.6.1 and the versions pinned in `dune-project`.
+Build with opam 2.6.1, Dune 3.24.2 and the versions pinned in `dune-project`.
 
 Build the project and run the test suite with Dune:
 
