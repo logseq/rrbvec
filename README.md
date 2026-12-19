@@ -37,11 +37,42 @@ have a very shallow `log32` path.
 
 ## Development
 
-Build the project and run the test suite with Dune:
+This repository uses the fixed Logseq OCaml toolchain below. Do not upgrade
+these tools independently. Any toolchain change requires explicit coordinated
+approval across the Logseq OCaml repositories, then refresh `toolchain.env`,
+CI, any lockfiles, docs and caches together and rerun the build and test suite.
+
+- OCaml compiler 5.5.2
+- opam CLI 2.6.1
+- Dune 3.24.2
+- Melange 7.0.1-55
+- js_of_ocaml 6.5.0
+- js_of_ocaml-compiler 6.5.0
+
+This repository does not use `js_of_ocaml-ppx`, `dune-build-info` or
+`dune-configurator`. It has no checked-in opam lockfile or OCaml CI lane, so
+`toolchain.env` and `scripts/check-toolchain.sh` are the local drift guard.
+
+Install opam CLI 2.6.1, then create a fresh local switch and pin the build tools
+before installing dependencies:
 
 ```sh
-dune build
-dune runtest
+opam switch create . --no-install --yes --packages=ocaml-base-compiler.5.5.2,dune.3.24.2,melange.7.0.1-55,js_of_ocaml.6.5.0,js_of_ocaml-compiler.6.5.0
+eval "$(opam env)"
+opam install . --deps-only --with-test --yes
+./scripts/check-toolchain.sh
+```
+
+The switch creation pins every build tool with `--no-install`, so local packages
+cannot auto-install against floating tools. If dependency solving proposes
+changing any pinned tool, stop instead of upgrading and adjust the coordinated
+toolchain first. Node.js is required for the
+js_of_ocaml and Melange test executables. Build the project and run the test
+suite with Dune:
+
+```sh
+dune build -j2
+dune runtest -j2
 ```
 
 Run the native benchmark with:
