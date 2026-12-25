@@ -12,9 +12,9 @@ doc: "https://url/to/documentation"
 bug-reports: "https://github.com/username/reponame/issues"
 depends: [
   "dune" {>= "3.23"}
-  "ocaml"
-  "js_of_ocaml"
-  "melange"
+  "ocaml" {= "5.5.2"}
+  "js_of_ocaml" {= "6.5.0"}
+  "melange" {= "7.0.1-55"}
   "alcotest" {with-test}
   "batteries" {with-test}
   "bechamel" {with-test}
